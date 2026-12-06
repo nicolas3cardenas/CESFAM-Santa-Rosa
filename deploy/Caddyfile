@@ -1,0 +1,43 @@
+# Caddy: servidor web del sistema. Entrega el frontend (archivos estáticos), reenvía /api al backend
+# y obtiene y renueva solo el certificado HTTPS (Let's Encrypt). "instalar.sh" reemplaza __DOMINIO__.
+
+(seguridad) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "geolocation=(), microphone=(), camera=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		-Server
+	}
+}
+
+__DOMINIO__ {
+	encode zstd gzip
+
+	# API: la reenvía al backend (solo escucha en 127.0.0.1). El archivo REM pesa como máximo 10 MB.
+	handle /api/* {
+		request_body {
+			max_size 12MB
+		}
+		reverse_proxy 127.0.0.1:3001
+	}
+
+	# Archivos del frontend con nombre único (hash): el navegador los puede guardar mucho tiempo.
+	handle /assets/* {
+		import seguridad
+		root * /opt/cesfam/frontend/dist
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	# Todo lo demás es la aplicación de una sola página: las rutas (/dashboard, /reportes...) las resuelve React.
+	handle {
+		import seguridad
+		root * /opt/cesfam/frontend/dist
+		header Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}

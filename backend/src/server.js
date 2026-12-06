@@ -12,8 +12,11 @@ async function iniciar() {
     process.exit(1);
   }
   const app = crearApp();
-  const servidor = app.listen(config.puerto, () => {
-    console.log(`CESFAM Santa Rosa · API escuchando en http://localhost:${config.puerto} (entorno: ${config.entorno})`);
+  // HOST=127.0.0.1 (servidor en la nube): la API solo recibe peticiones desde el propio servidor (Caddy).
+  // Sin HOST (computador de desarrollo) escucha como siempre.
+  const host = process.env.HOST || undefined;
+  const servidor = app.listen(config.puerto, host, () => {
+    console.log(`CESFAM Santa Rosa · API escuchando en http://${host || 'localhost'}:${config.puerto} (entorno: ${config.entorno})`);
   });
   const cerrar = () => {
     console.log('Cerrando...');

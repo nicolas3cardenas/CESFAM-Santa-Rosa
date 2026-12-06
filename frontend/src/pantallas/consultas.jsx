@@ -142,7 +142,7 @@ export function Dashboard() {
 export function Reportes() {
   useTitulo('Reportes');
   const { catalogos, hayJefe } = useSesion();
-  const [v, setV] = useState({ mes: '', desde: '', hasta: '', corte: '', programaId: '' });
+  const [v, setV] = useState({ mes: '', desde: '', hasta: '', programaId: '' });
   const [errores, setErrores] = useState({});
   const [aviso, setAviso] = useState(null);
   const [resultado, setResultado] = useState(null);
@@ -151,7 +151,6 @@ export function Reportes() {
   const cambiar = (campo) => (e) => setV({ ...v, [campo]: e.target.value });
 
   const mes = v.mes || (catalogos && catalogos.periodos[0]) || '';
-  const corte = v.corte || (catalogos && catalogos.cortes[0]) || '';
   // El Jefe de Programa ve únicamente su programa (el servidor también lo filtra)
   const programaId = hayJefe && catalogos && catalogos.programas[0] ? String(catalogos.programas[0].id) : v.programaId;
 
@@ -170,7 +169,6 @@ export function Reportes() {
       setErrores(e);
       if (Object.keys(e).length > 0) { return; }
       const params = conRango ? { desde: fechaIso(v.desde), hasta: fechaIso(v.hasta) } : { mes };
-      params.corte = corte;
       params.programaId = programaId;
       try {
         const r = await api.get('/reportes', params);
@@ -203,11 +201,6 @@ export function Reportes() {
           <Campo id="hasta" etiqueta="Hasta" error={errores.hasta}>
             <input {...propsCampo('hasta', errores.hasta)} type="text" inputMode="numeric" placeholder="DD-MM-AAAA" autoComplete="off" value={v.hasta} onChange={cambiar('hasta')} />
           </Campo>
-          <Campo id="corte" etiqueta="Corte IAAPS">
-            <select id="corte" value={corte} onChange={cambiar('corte')}>
-              {catalogos && catalogos.cortes.map((c) => <option key={c} value={c}>{c}</option>)}
-            </select>
-          </Campo>
           <Campo id="programa" etiqueta="Programa">
             <select id="programa" value={programaId} onChange={cambiar('programaId')} disabled={hayJefe}>
               {!hayJefe && <option value="">Todos</option>}
@@ -224,7 +217,7 @@ export function Reportes() {
       {r && !r.sinDatos && (
         <section className="tarjeta">
           <h2>Resultados: {resultado.titulo}</h2>
-          <p className="texto-2 pequeno">Programa: {resultado.programa} · {r.corte}</p>
+          <p className="texto-2 pequeno">Programa: {resultado.programa}</p>
           <div className="tabla-contenedor">
             <table>
               <thead>
