@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Icono } from './iconos.jsx';
 import { Link, useRuta } from './router.jsx';
 import { useSesion, inicioDe } from './sesion.jsx';
-import { Logo, Rosa, Aviso } from './ui.jsx';
+import { Logo, Aviso } from './ui.jsx';
 import { NOMBRE_SISTEMA } from './util.js';
 
 // [ruta, permiso que la habilita, texto, ícono, grupo del menú]
@@ -129,9 +129,6 @@ export function Acceso({ children }) {
   return (
     <div className="acceso-pagina">
       <aside className="acceso-marca">
-        <svg className="acceso-cruz" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-          <Rosa fondo="#083D5E" petalo="currentColor" />
-        </svg>
         <Logo claro grande />
         <div className="acceso-texto">
           <p className="acceso-lema">Metas sanitarias e indicadores IAAPS</p>

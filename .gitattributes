@@ -1,0 +1,5 @@
+# Los scripts y archivos de configuración del servidor Linux deben tener siempre saltos de línea LF,
+# aunque el repositorio se descargue o se edite en Windows (con CRLF fallan en Ubuntu).
+*.sh text eol=lf
+deploy/Caddyfile text eol=lf
+deploy/*.service text eol=lf

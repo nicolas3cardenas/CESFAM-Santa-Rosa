@@ -67,13 +67,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 
 /* ---------- Logo ---------- */
 .logo { display: inline-flex; align-items: center; gap: 12px; color: var(--primario-oscuro); font-weight: 700; text-decoration: none; }
-.logo svg { flex: none; }
+.logo img { flex: none; display: block; width: 44px; height: 44px; }
 .logo-texto { display: flex; flex-direction: column; line-height: 1.15; }
 .logo-nombre { font-size: 17px; font-weight: 700; letter-spacing: -.005em; }
 .logo-sub { font-size: 12.5px; font-weight: 600; color: var(--texto-2); }
 .logo-claro { color: #fff; }
 .logo-claro .logo-sub { color: rgba(255, 255, 255, .74); }
-.logo-grande svg { width: 52px; height: 52px; }
+.logo-grande img { width: 64px; height: 64px; }
 .logo-grande .logo-nombre { font-size: 24px; }
 .logo-grande .logo-sub { font-size: 14px; }
 
@@ -163,9 +163,8 @@ body.acceso { background: var(--superficie); }
   position: relative; overflow: hidden; background: var(--primario-oscuro); color: #fff;
   padding: 22px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
 }
-.acceso-marca > :not(.acceso-cruz) { position: relative; }
-.acceso-cruz { position: absolute; right: -36px; top: -44px; width: 130px; height: 130px; color: rgba(255, 255, 255, .05); }
-.acceso-marca .logo-grande svg { width: 40px; height: 40px; }
+.acceso-marca > * { position: relative; }
+.acceso-marca .logo-grande img { width: 56px; height: 56px; }
 .acceso-marca .logo-grande .logo-nombre { font-size: 20px; }
 .acceso-marca .logo-grande .logo-sub { font-size: 13px; }
 .acceso-texto, .acceso-pie { display: none; }
@@ -183,8 +182,7 @@ body.acceso { background: var(--superficie); }
 @media (min-width: 900px) {
   .acceso-pagina { grid-template-columns: minmax(400px, 5fr) 6fr; grid-template-rows: auto; }
   .acceso-marca { padding: 56px 56px 40px; gap: 48px; }
-  .acceso-cruz { right: -150px; top: auto; bottom: -150px; width: 460px; height: 460px; }
-  .acceso-marca .logo-grande svg { width: 52px; height: 52px; }
+  .acceso-marca .logo-grande img { width: 80px; height: 80px; }
   .acceso-marca .logo-grande .logo-nombre { font-size: 24px; }
   .acceso-marca .logo-grande .logo-sub { font-size: 14px; }
   .acceso-texto, .acceso-pie { display: block; }

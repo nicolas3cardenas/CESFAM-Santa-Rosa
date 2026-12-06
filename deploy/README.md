@@ -111,6 +111,8 @@ Cambie el dominio por el suyo. El script hace todo solo: instala Node, PostgreSQ
 
 Si el dominio todavía no apunta a la IP, el script avisa al final que HTTPS no respondió. Corrija el dominio y vuelva a ejecutarlo.
 
+Para subir cambios después: en su computador haga `git commit` y `git push`; en el servidor, desde `cesfam/deploy`, ejecute `sudo bash actualizar.sh`.
+
 ## 7. Comprobar
 
 1. Abra `https://su-dominio` en el navegador: debe aparecer el candado y la pantalla de ingreso.
@@ -181,6 +183,7 @@ sudo journalctl -u caddy -n 50 --no-pager          # el servidor web y el certif
 | Tras reiniciar el lab la página no abre | La instancia quedó detenida | EC2 → seleccione la instancia → Instance state → Start. Con la IP elástica asociada, la dirección no cambia |
 | La recuperación de clave no envía correo | El envío real de correo es de la versión 2.0 | Úselo solo con las cuentas de demostración |
 | "Permission denied (publickey)" al conectar | Se usó SSH sin la llave | Use EC2 Instance Connect desde la consola |
+| `$'\r': orden no encontrada` o `bash\r` al ejecutar un script | Los archivos se guardaron en Windows con saltos de línea CRLF | En `deploy`: `sed -i 's/\r$//' *` y vuelva a ejecutar. Para que no vuelva a pasar, el repositorio incluye `.gitattributes`; en su computador ejecute `git add --renormalize .`, haga commit y push |
 
 ## Para la presentación: seguridad y cifrado
 

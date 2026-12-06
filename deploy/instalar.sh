@@ -17,7 +17,7 @@ REINICIAR_BD="no"
 APP="${APP:-/opt/cesfam}"
 BD="cesfam_santa_rosa"
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PASOS=12
+PASOS=13
 N=0
 paso() { N=$((N + 1)); echo; echo "[$N/$PASOS] $*"; }
 fallar() { echo "ERROR: $*" >&2; exit 1; }
@@ -67,6 +67,8 @@ rsync -a --delete \
   "$SRC/" "$APP/"
 chown -R cesfam:cesfam "$APP"
 chmod 755 "$APP"
+# Si el repositorio pasó por Windows, los archivos de configuración pueden traer saltos de línea CRLF: se limpian.
+sed -i 's/\r$//' "$APP"/deploy/*
 
 paso "Claves y configuración (backend/.env)"
 ENV="$APP/backend/.env"

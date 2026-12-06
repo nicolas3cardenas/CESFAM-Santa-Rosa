@@ -6,30 +6,12 @@ export function useTitulo(texto) {
   useEffect(() => { document.title = `${texto} · ${NOMBRE_SISTEMA}`; }, [texto]);
 }
 
-// Emblema del consultorio: una rosa (Santa Rosa) de cinco pétalos con la cruz de la salud en el centro.
-// Se dibuja en un cuadro de 48 × 48; "fondo" es el color que queda detrás y "petalo" el de la rosa y la cruz.
-const GRADOS_PETALOS = [0, 72, 144, 216, 288];
-export function Rosa({ fondo, petalo }) {
-  return (
-    <>
-      <g fill={petalo} stroke={fondo} strokeWidth="1.3">
-        {GRADOS_PETALOS.map((g) => <ellipse key={g} cx="24" cy="13.2" rx="7.4" ry="9.4" transform={`rotate(${g} 24 24)`} />)}
-      </g>
-      <circle cx="24" cy="24" r="6.6" fill={fondo} />
-      <path d="M22.3 19.6h3.4v2.7h2.7v3.4h-2.7v2.7h-3.4v-2.7h-2.7v-3.4h2.7z" fill={petalo} />
-    </>
-  );
-}
-
-// claro = para fondos oscuros (menú lateral y pantalla de acceso): círculo blanco con la rosa en rosa fuerte
+// Logo oficial del CESFAM Santa Rosa (archivo en frontend/public/logo-cesfam.png, recortado en círculo).
+// claro = texto para fondos oscuros (menú lateral y pantalla de acceso). La imagen es decorativa: el nombre va escrito al lado.
 export function Logo({ grande = false, claro = false }) {
-  const fondo = claro ? '#FFFFFF' : '#0B5C8E';
   return (
     <div className={`logo${grande ? ' logo-grande' : ''}${claro ? ' logo-claro' : ''}`}>
-      <svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
-        <circle cx="24" cy="24" r="24" fill={fondo} />
-        <Rosa fondo={fondo} petalo={claro ? '#C2335E' : '#F6A6BA'} />
-      </svg>
+      <img src="/logo-cesfam.png" width="44" height="44" alt="" aria-hidden="true" />
       <span className="logo-texto">
         <span className="logo-nombre">{NOMBRE_SISTEMA}</span>
         <span className="logo-sub">{NOMBRE_SUB}</span>
