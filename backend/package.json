@@ -18,7 +18,8 @@
     "test:integracion": "jest --runInBand test/integracion",
     "test:cobertura": "jest --runInBand --coverage --json --outputFile=resultados/jest.json",
     "informe": "node scripts/informe_pruebas.js",
-    "audit": "npm audit --omit=dev"
+    "audit": "npm audit --omit=dev",
+    "registrar": "node scripts/registrar_prueba.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

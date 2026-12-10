@@ -1,6 +1,6 @@
 # Resultados de las pruebas: esperado frente a obtenido
 
-Sistema de metas sanitarias del CESFAM Santa Rosa. Informe generado automáticamente el 15 de noviembre de 2026 a las 3:34 p. m. con `npm run informe`.
+Sistema de metas sanitarias del CESFAM Santa Rosa. Informe generado automáticamente el 10 de diciembre de 2026 a las 7:45 a. m. con `npm run informe`.
 
 ## 1. Resumen
 

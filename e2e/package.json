@@ -1,0 +1,12 @@
+{
+  "name": "cesfam-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pruebas de recorrido completo (Playwright) del plan de pruebas del CESFAM Santa Rosa",
+  "scripts": {
+    "probar": "node probar.js"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}
